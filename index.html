@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HSK 2 - Bài 11</title>
+  <style>
+    :root {
+      --bg-cream: #fdf8f5;
+      --card-bg: #ffffff;
+      --sage: #7c9b92;
+      --sage-dark: #5b7b72;
+      --sage-soft: #eef5f2;
+      --rose-soft: #fdf2f4;
+      --rose-border: #f5cbd3;
+      --rose-text: #9e4659;
+      --mint-soft: #edf8f2;
+      --mint-border: #bce4cd;
+      --mint-text: #2c6d4c;
+      --text-main: #394252;
+      --text-muted: #798393;
+      --border-soft: #eae4de;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: linear-gradient(155deg, #fdf8f5 0%, #f1f6f4 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: 0 12px 34px rgba(124, 155, 146, 0.12);
+      border: 1px solid var(--border-soft);
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      text-align: center;
+      font-size: 1.55rem;
+      color: var(--sage-dark);
+      font-weight: 700;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin: 0 0 24px 0;
+      line-height: 1.5;
+    }
+
+    /* Màn hình nhập tên */
+    .start-box {
+      max-width: 440px;
+      margin: 24px auto;
+      background: var(--bg-cream);
+      padding: 26px;
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .start-box label {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1.5px solid #dcd6cf;
+      border-radius: 12px;
+      font-size: 1.02rem;
+      color: var(--text-main);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(124, 155, 146, 0.16);
+    }
+
+    .btn {
+      padding: 11px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--sage-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-soft {
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      border: 1px solid #cde0da;
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: #ddebe6;
+    }
+
+    .btn-soft:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-submit {
+      background: #e5988b;
+      color: #fff;
+    }
+
+    .btn-submit:hover {
+      background: #d78274;
+      transform: translateY(-1px);
+    }
+
+    /* Thanh điều hướng câu hỏi */
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid #dcd6cf;
+      background: #fff;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .pill.answered {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage-dark);
+    }
+
+    .pill.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    /* Thẻ câu hỏi */
+    .question-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-section-tag {
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .q-prompt {
+      font-size: 1.14rem;
+      font-weight: 600;
+      line-height: 1.65;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .word-box {
+      font-family: "KaiTi", "STKaiti", "BiauKai", serif;
+      font-size: 1.9rem;
+      font-weight: bold;
+      color: #2b343c;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 20px;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .arrange-box {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+
+    .arrange-hanzi {
+      font-family: "KaiTi", "STKaiti", "BiauKai", serif;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #2b343c;
+      line-height: 1.5;
+    }
+
+    .arrange-pinyin {
+      font-size: 0.95rem;
+      color: var(--sage-dark);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Kết quả */
+    .summary-card {
+      background: var(--mint-soft);
+      border: 1.5px solid var(--mint-border);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 6px 0;
+      color: var(--mint-text);
+      font-size: 1.35rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px 10px;
+      border: 1px solid var(--mint-border);
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .review-item {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid #e48d9c;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .review-item.is-correct {
+      border-left-color: #79c299;
+      background: #fafdfb;
+    }
+
+    .fix-box {
+      margin-top: 10px;
+      background: var(--rose-soft);
+      border: 1px solid var(--rose-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .fix-title {
+      font-weight: 700;
+      color: var(--rose-text);
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .hanzi-line {
+      font-family: "KaiTi", "STKaiti", "BiauKai", serif;
+      font-size: 1.34rem;
+      color: #2b343c;
+      display: block;
+      line-height: 1.55;
+      white-space: pre-line;
+    }
+
+    .pinyin-line {
+      font-size: 0.94rem;
+      color: var(--sage-dark);
+      display: block;
+      margin-top: 2px;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .vi-ans-line {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #2b343c;
+      display: block;
+      line-height: 1.5;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 22px 16px;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>HSK 2 - BÀI 11</h1>
+    <p class="subtitle">
+      Phần I gõ nghĩa tiếng Việt • Phần II, III & IV gõ chữ Hán hoặc Pinyin • Mỗi mục đúng: <strong>5 điểm</strong>
+    </p>
+
+    <!-- Màn hình 1: Nhập tên -->
+    <div id="start-screen" class="start-box">
+      <label for="student-name">Họ và tên học viên</label>
+      <input type="text" id="student-name" placeholder="Nhập họ và tên của bạn..." />
+      <p id="name-err" class="hidden" style="color: var(--rose-text); margin: 0; font-size: 0.9rem;">
+        Vui lòng nhập tên trước khi bắt đầu làm bài nhé.
+      </p>
+      <button class="btn btn-primary" onclick="startQuiz()">Bắt đầu làm bài</button>
+    </div>
+
+    <!-- Màn hình 2: Làm bài -->
+    <div id="quiz-screen" class="hidden">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px; font-size:0.94rem;">
+        <span>Học viên: <strong id="active-student"></strong></span>
+        <span id="max-score-label"></span>
+      </div>
+
+      <div id="nav-pills" class="nav-pills"></div>
+
+      <div class="question-card">
+        <div class="q-meta">
+          <span class="q-section-tag" id="q-section"></span>
+          <span id="q-progress"></span>
+        </div>
+        <div id="q-prompt-area"></div>
+        <textarea
+          id="answer-input"
+          placeholder="Nhập câu trả lời của bạn tại đây..."
+        ></textarea>
+      </div>
+
+      <div class="controls">
+        <div class="nav-group">
+          <button id="prev-btn" class="btn btn-soft" onclick="goPrev()">← Câu trước</button>
+          <button id="next-btn" class="btn btn-soft" onclick="goNext()">Câu tiếp theo →</button>
+        </div>
+        <button class="btn btn-submit" onclick="submitQuiz()">Nộp bài</button>
+      </div>
+    </div>
+
+    <!-- Màn hình 3: Kết quả & Sửa lỗi -->
+    <div id="result-screen" class="hidden">
+      <div class="summary-card">
+        <h2>Hoàn thành HSK 2 - Bài 11!</h2>
+        <p style="margin: 6px 0 0 0; font-size: 1.06rem;">
+          Học viên: <strong id="res-student"></strong>
+        </p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num" style="color: var(--sage-dark);" id="res-score"></div>
+            <div class="stat-label">Tổng điểm</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" style="color: var(--mint-text);" id="res-correct"></div>
+            <div class="stat-label">Số mục đúng</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" style="color: var(--rose-text);" id="res-wrong"></div>
+            <div class="stat-label">Số mục sai</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin: 0 0 14px 0; color: var(--text-main);">Chi tiết kết quả & Cách sửa lỗi:</h3>
+      <div id="review-container"></div>
+
+      <div style="text-align: center; margin-top: 24px;">
+        <button class="btn btn-primary" onclick="retryQuiz()">Làm lại bài tập</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const quizData = [
+      // I. Gõ nghĩa tiếng Việt cho các từ sau (5 mục)
+      {
+        section: "I. Gõ nghĩa tiếng Việt",
+        label: "I.1",
+        type: "vi",
+        word: "泳裤",
+        prompt: "Gõ nghĩa tiếng Việt của từ sau:",
+        accepted: ["quần bơi"],
+        viAnswer: "quần bơi"
+      },
+      {
+        section: "I. Gõ nghĩa tiếng Việt",
+        label: "I.2",
+        type: "vi",
+        word: "经常",
+        prompt: "Gõ nghĩa tiếng Việt của từ sau:",
+        accepted: ["thường xuyên", "thường"],
+        viAnswer: "thường xuyên"
+      },
+      {
+        section: "I. Gõ nghĩa tiếng Việt",
+        label: "I.3",
+        type: "vi",
+        word: "路上",
+        prompt: "Gõ nghĩa tiếng Việt của từ sau:",
+        accepted: ["trên đường", "trên đường đi"],
+        viAnswer: "trên đường"
+      },
+      {
+        section: "I. Gõ nghĩa tiếng Việt",
+        label: "I.4",
+        type: "vi",
+        word: "身体",
+        prompt: "Gõ nghĩa tiếng Việt của từ sau:",
+        accepted: ["cơ thể", "sức khỏe", "cơ thể sức khỏe", "sức khỏe cơ thể"],
+        viAnswer: "cơ thể, sức khỏe"
+      },
+      {
+        section: "I. Gõ nghĩa tiếng Việt",
+        label: "I.5",
+        type: "vi",
+        word: "水果店",
+        prompt: "Gõ nghĩa tiếng Việt của từ sau:",
+        accepted: ["cửa hàng trái cây", "tiệm trái cây", "tiệm hoa quả", "cửa hàng hoa quả"],
+        viAnswer: "cửa hàng trái cây (tiệm trái cây / tiệm hoa quả / cửa hàng hoa quả)"
+      },
+
+      // II. Gõ tiếng Trung cho các từ, cụm từ sau (5 mục)
+      {
+        section: "II. Gõ tiếng Trung",
+        label: "II.1",
+        type: "cn",
+        prompt: "Gõ tiếng Trung (chữ Hán hoặc Pinyin) của từ/cụm từ: “hiệu thuốc”",
+        accepted: ["药店", "yàodiàn", "yaodian"],
+        hanzi: "药店",
+        pinyin: "yàodiàn"
+      },
+      {
+        section: "II. Gõ tiếng Trung",
+        label: "II.2",
+        type: "cn",
+        prompt: "Gõ tiếng Trung (chữ Hán hoặc Pinyin) của từ/cụm từ: “tốt nhất”",
+        accepted: ["最好", "zuìhǎo", "zuihao"],
+        hanzi: "最好",
+        pinyin: "zuìhǎo"
+      },
+      {
+        section: "II. Gõ tiếng Trung",
+        label: "II.3",
+        type: "cn",
+        prompt: "Gõ tiếng Trung (chữ Hán hoặc Pinyin) của từ/cụm từ: “chậm một chút, từ từ thôi”",
+        accepted: ["慢点儿", "慢一点儿", "慢点", "慢一点", "màndiǎnr", "mànyìdiǎnr", "mandianr", "manyidianr", "mandian", "manyidian"],
+        hanzi: "慢点儿（慢一点儿）",
+        pinyin: "màndiǎnr (mànyìdiǎnr)"
+      },
+      {
+        section: "II. Gõ tiếng Trung",
+        label: "II.4",
+        type: "cn",
+        prompt: "Gõ tiếng Trung (chữ Hán hoặc Pinyin) của từ/cụm từ: “đầu đau, nhức đầu”",
+        accepted: ["头疼", "头痛", "tóuténg", "tóutòng", "touteng", "toutong"],
+        hanzi: "头疼",
+        pinyin: "tóuténg"
+      },
+      {
+        section: "II. Gõ tiếng Trung",
+        label: "II.5",
+        type: "cn",
+        prompt: "Gõ tiếng Trung (chữ Hán hoặc Pinyin) của từ/cụm từ: “thuốc bắc; thuốc Đông y”",
+        accepted: ["中药", "zhōngyào", "zhongyao"],
+        hanzi: "中药",
+        pinyin: "zhōngyào"
+      },
+
+      // III. Sắp xếp các câu sau thành câu hoàn chỉnh (5 mục)
+      {
+        section: "III. Sắp xếp câu hoàn chỉnh",
+        label: "III.1",
+        type: "cn",
+        prompt: "Sắp xếp các từ sau thành câu hoàn chỉnh:",
+        arrangeHanzi: "走进 / 他 / 唱歌 / 教室 / 着",
+        arrangePinyin: "zǒujìn / tā / chànggē / jiàoshì / zhe",
+        accepted: [
+          "他唱着歌走进教室",
+          "tā chàngzhe gē zǒujìn jiàoshì",
+          "ta changzhe ge zoujin jiaoshi",
+          "tachangzhegezoujinjiaoshi"
+        ],
+        hanzi: "他唱着歌走进教室。",
+        pinyin: "Tā chàngzhe gē zǒujìn jiàoshì."
+      },
+      {
+        section: "III. Sắp xếp câu hoàn chỉnh",
+        label: "III.2",
+        type: "cn",
+        prompt: "Sắp xếp các từ sau thành câu hoàn chỉnh:",
+        arrangeHanzi: "裤子 / 穿 / 她 / 白色的 / 着",
+        arrangePinyin: "kùzi / chuān / tā / báisè de / zhe",
+        accepted: [
+          "她穿着白色的裤子",
+          "tā chuānzhe báisè de kùzi",
+          "ta chuanzhe baise de kuzi",
+          "tachuanzhebaisedekuzi"
+        ],
+        hanzi: "她穿着白色的裤子。",
+        pinyin: "Tā chuānzhe báisè de kùzi."
+      },
+      {
+        section: "III. Sắp xếp câu hoàn chỉnh",
+        label: "III.3",
+        type: "cn",
+        prompt: "Sắp xếp các từ sau thành câu hoàn chỉnh:",
+        arrangeHanzi: "拿 / 拿 / 着 / 手机 / 她 / 没",
+        arrangePinyin: "ná / ná / zhe / shǒujī / tā / méi",
+        accepted: [
+          "她拿没拿着手机",
+          "tā ná méi názhe shǒujī",
+          "ta na mei nazhe shouji",
+          "tanameinazheshouji"
+        ],
+        hanzi: "她拿没拿着手机？",
+        pinyin: "Tā ná méi názhe shǒujī?"
+      },
+      {
+        section: "III. Sắp xếp câu hoàn chỉnh",
+        label: "III.4",
+        type: "cn",
+        prompt: "Sắp xếp các từ sau thành câu hoàn chỉnh:",
+        arrangeHanzi: "喜欢 / 最 / 中国菜 / 你 / 吃",
+        arrangePinyin: "xǐhuan / zuì / Zhōngguócài / nǐ / chī",
+        accepted: [
+          "你最喜欢吃中国菜",
+          "nǐ zuì xǐhuan chī zhōngguócài",
+          "ni zui xihuan chi zhongguocai",
+          "nizuixihuanchizhongguocai"
+        ],
+        hanzi: "你最喜欢吃中国菜。",
+        pinyin: "Nǐ zuì xǐhuan chī Zhōngguócài."
+      },
+      {
+        section: "III. Sắp xếp câu hoàn chỉnh",
+        label: "III.5",
+        type: "cn",
+        prompt: "Sắp xếp các từ sau thành câu hoàn chỉnh:",
+        arrangeHanzi: "去 / 我们 / 公园 / 经常 / 一起 / 玩",
+        arrangePinyin: "qù / wǒmen / gōngyuán / jīngcháng / yìqǐ / wán",
+        accepted: [
+          "我们经常一起去公园玩",
+          "我们经常一起去公园",
+          "wǒmen jīngcháng yìqǐ qù gōngyuán wán",
+          "women jingchang yiqi qu gongyuan wan",
+          "womenjingchangyiqiqugongyuanwan"
+        ],
+        hanzi: "我们经常一起去公园玩。",
+        pinyin: "Wǒmen jīngcháng yìqǐ qù gōngyuán wán."
+      },
+
+      // IV. Dịch các câu sau qua tiếng Trung (8 mục: 6 câu đơn + 2 lượt hội thoại ở IV.7)
+      {
+        section: "IV. Dịch câu qua tiếng Trung",
+        label: "IV.1",
+        type: "cn",
+        prompt: "Cửa phòng học đang mở. (Trợ từ động thái 着)",
+        accepted: [
+          "教室的门开着",
+          "jiàoshì de mén kāizhe",
+          "jiaoshi de men kaizhe",
+          "jiaoshidemenkaizhe"
+        ],
+        hanzi: "教室的门开着。",
+        pinyin: "Jiàoshì de mén kāizhe."
+      },
+      {
+        section: "IV. Dịch câu qua tiếng Trung",
+        label: "IV.2",
+        type: "cn",
+        prompt: "Đây là tiền bố cho con, con cầm (拿 / ná) lấy nhé. (Trợ từ động thái 着)",
+        accepted: [
+          "这是爸爸给你的钱你拿着吧",
+          "这是爸爸给你的钱，你拿着吧".replace("，", ""),
+          "zhè shì bàba gěi nǐ de qián nǐ názhe ba",
+          "zhe shi baba gei ni de qian ni nazhe ba",
+          "zheshibabageinideqianninazheba"
+        ],
+        hanzi: "这是爸爸给你的钱，你拿着吧。",
+        pinyin: "Zhè shì bàba gěi nǐ de qián, nǐ názhe ba."
+      },
+      {
+        section: "IV. Dịch câu qua tiếng Trung",
+        label: "IV.3",
+        type: "cn",
+        prompt: "Sắp mưa rồi, cửa sổ (窗户 / chuānghu) đang không đóng (关 / guān).",
+        accepted: [
+          "快要下雨了窗户没关着",
+          "要下雨了窗户没关着",
+          "就要下雨了窗户没关着",
+          "快下雨了窗户没关着",
+          "快要下雨了，窗户没关着".replace("，", ""),
+          "要下雨了，窗户没关着".replace("，", ""),
+          "就要下雨了，窗户没关着".replace("，", ""),
+          "快下雨了，窗户没关着".replace("，", ""),
+          "kuàiyào xiàyǔ le chuānghu méi guānzhe",
+          "yào xiàyǔ le chuānghu méi guānzhe",
+          "jiùyào xiàyǔ le chuānghu méi guānzhe",
+          "kuài xiàyǔ le chuānghu méi guānzhe",
+          "kuaiyao xiayu le chuanghu mei guanzhe",
+          "yao xiayu le chuanghu mei guanzhe",
+          "jiuyao xiayu le chuanghu mei guanzhe",
+          "kuai xiayu le chuanghu mei guanzhe",
+          "kuaiyaoxiayulechuanghumeiguanzhe",
+          "yaoxiayulechuanghumeiguanzhe",
+          "jiuyaoxiayulechuanghumeiguanzhe",
+          "kuaixiayulechuanghumeiguanzhe"
+        ],
+        hanzi: "（快要下雨了 / 要下雨了 / 就要下雨了 / 快下雨了），窗户没关着。",
+        pinyin: "(Kuàiyào / Yào / Jiùyào / Kuài) xiàyǔ le, chuānghu méi guānzhe."
+      },
+      {
+        section: "IV. Dịch câu qua tiếng Trung",
+        label: "IV.4",
+        type: "cn",
+        prompt: "Mưa rồi, nhưng con trai không mang dù theo.",
+        accepted: [
+          "下雨了但是儿子没带着雨伞",
+          "下雨了，但是儿子没带着雨伞".replace("，", ""),
+          "下雨了但是儿子没带雨伞",
+          "下雨了，但是儿子没带雨伞".replace("，", ""),
+          "xiàyǔ le dànshì érzi méi dàizhe yǔsǎn",
+          "xiayu le danshi erzi mei daizhe yusan",
+          "xiayuledanshierzimeidaizheyusan"
+        ],
+        hanzi: "下雨了，但是儿子没带着雨伞。",
+        pinyin: "Xiàyǔ le, dànshì érzi méi dàizhe yǔsǎn."
+      },
+      {
+        section: "IV. Dịch câu qua tiếng Trung",
+        label: "IV.5",
+        type: "cn",
+        prompt: "Nóng quá đi, điều hòa trong phòng vẫn đang bật chứ?",
+        accepted: [
+          "太热了房间的空调还开着吗",
+          "太热了，房间的空调还开着吗".replace("，", ""),
+          "tài rè le fángjiān de kōngtiáo hái kāizhe ma",
+          "tai re le fangjian de kongtiao hai kaizhe ma",
+          "tairelefangjiandekongtiaohaikaizhema"
+        ],
+        hanzi: "太热了，房间的空调还开着吗？",
+        pinyin: "Tài rè le, fángjiān de kōngtiáo hái kāizhe ma?"
+      },
+      {
+        section: "IV. Dịch câu qua tiếng Trung",
+        label: "IV.6",
+        type: "cn",
+        prompt: "Bên ngoài đang mưa, mấy đứa đừng ra ngoài chạy bộ nữa.",
+        accepted: [
+          "外边下着雨你们不要出去跑步了",
+          "外面下着雨你们不要出去跑步了",
+          "外边下着雨，你们不要出去跑步了".replace("，", ""),
+          "外面下着雨，你们不要出去跑步了".replace("，", ""),
+          "wàibian xiàzhe yǔ nǐmen bú yào chūqù pǎobù le",
+          "wàimiàn xiàzhe yǔ nǐmen bú yào chūqù pǎobù le",
+          "waibian xiazhe yu nimen bu yao chuqu paobu le",
+          "waimian xiazhe yu nimen bu yao chuqu paobu le",
+          "waibianxiazheyunimenbuyaochuqupaobule",
+          "waimianxiazheyunimenbuyaochuqupaobule"
+        ],
+        hanzi: "外边（面）下着雨，你们不要出去跑步了。",
+        pinyin: "Wàibian (wàimiàn) xiàzhe yǔ, nǐmen bú yào chūqù pǎobù le."
+      },
+      {
+        section: "IV. Dịch câu qua tiếng Trung",
+        label: "IV.7 - A",
+        type: "cn",
+        prompt: "IV.7 - A: Món ăn mẹ làm là ngon nhất.",
+        accepted: [
+          "妈妈做的菜最好吃",
+          "māma zuò de cài zuì hǎochī",
+          "mama zuo de cai zui haochi",
+          "mamazuodecaizuihaochi"
+        ],
+        hanzi: "妈妈做的菜最好吃。",
+        pinyin: "Māma zuò de cài zuì hǎochī."
+      },
+      {
+        section: "IV. Dịch câu qua tiếng Trung",
+        label: "IV.7 - B",
+        type: "cn",
+        prompt: "IV.7 - B: Vậy ăn nhiều một chút.",
+        accepted: [
+          "那多吃一点儿",
+          "那多吃一点",
+          "nà duō chī yìdiǎnr",
+          "nà duō chī yìdiǎn",
+          "na duo chi yidianr",
+          "na duo chi yidian",
+          "naduochiyidianr",
+          "naduochiyidian"
+        ],
+        hanzi: "那多吃一点儿。",
+        pinyin: "Nà duō chī yìdiǎnr."
+      }
+    ];
+
+    const totalSubQuestions = quizData.length;
+
+    let studentName = "";
+    let currentIdx = 0;
+    let answers = new Array(quizData.length).fill("");
+
+    document.getElementById("max-score-label").innerHTML =
+      `Tổng: <strong>${totalSubQuestions} mục</strong> • Tối đa: <strong>${totalSubQuestions * 5} điểm</strong> (5đ/mục)`;
+
+    function stripVietnameseAccents(str) {
+      return str
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D");
+    }
+
+    function stripPinyinTones(str) {
+      const toneMap = {
+        'ā': 'a', 'á': 'a', 'ǎ': 'a', 'à': 'a',
+        'ē': 'e', 'é': 'e', 'ě': 'e', 'è': 'e',
+        'ī': 'i', 'í': 'i', 'ǐ': 'i', 'ì': 'i',
+        'ō': 'o', 'ó': 'o', 'ǒ': 'o', 'ò': 'o',
+        'ū': 'u', 'ú': 'u', 'ǔ': 'u', 'ù': 'u',
+        'ǖ': 'v', 'ǘ': 'v', 'ǚ': 'v', 'ǜ': 'v', 'ü': 'v'
+      };
+      return str.replace(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]/g, ch => toneMap[ch] || ch);
+    }
+
+    function normalizeVi(str) {
+      return stripVietnameseAccents(str)
+        .toLowerCase()
+        .replace(/[.,?!;:'"“”‘’/\\\-_（）()]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function normalizeCnOrPinyin(str) {
+      return str
+        .toLowerCase()
+        .replace(/^[ab]\s*[:：]/i, "")
+        .replace(/[\s.,?!;:'"“”‘’。，？！、；：·\-_（）()]/g, "")
+        .trim();
+    }
+
+    function checkSingleCn(userVal, acceptedList) {
+      const raw = userVal.trim();
+      if (!raw) return false;
+      const uCn = normalizeCnOrPinyin(raw);
+      const uNoTone = stripPinyinTones(uCn);
+      return acceptedList.some(ans => {
+        const aCn = normalizeCnOrPinyin(ans);
+        const aNoTone = stripPinyinTones(aCn);
+        return uCn === aCn || uNoTone === aNoTone;
+      });
+    }
+
+    function checkSingleVi(userVal, acceptedList) {
+      const raw = userVal.trim();
+      if (!raw) return false;
+      const uVi = normalizeVi(raw);
+      return acceptedList.some(item => normalizeVi(item) === uVi);
+    }
+
+    function startQuiz() {
+      const nameInput = document.getElementById("student-name").value.trim();
+      const errEl = document.getElementById("name-err");
+      if (!nameInput) {
+        errEl.classList.remove("hidden");
+        return;
+      }
+      errEl.classList.add("hidden");
+      studentName = nameInput;
+
+      document.getElementById("active-student").textContent = studentName;
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+
+      renderQuestion(0);
+    }
+
+    function saveCurrent() {
+      answers[currentIdx] = document.getElementById("answer-input").value;
+      renderPills();
+    }
+
+    function renderPills() {
+      const pillsEl = document.getElementById("nav-pills");
+      pillsEl.innerHTML = "";
+      quizData.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "pill";
+        if (idx === currentIdx) btn.classList.add("active");
+        if (answers[idx].trim() !== "") btn.classList.add("answered");
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          saveCurrent();
+          renderQuestion(idx);
+        };
+        pillsEl.appendChild(btn);
+      });
+    }
+
+    function renderQuestion(idx) {
+      currentIdx = idx;
+      const q = quizData[idx];
+
+      document.getElementById("q-section").textContent = q.section;
+      document.getElementById("q-progress").textContent = `Mục ${q.label} (${idx + 1}/${quizData.length}) • 5 điểm`;
+
+      const area = document.getElementById("q-prompt-area");
+      const mainInput = document.getElementById("answer-input");
+
+      if (q.word) {
+        area.innerHTML = `
+          <div class="q-prompt">${escapeHtml(q.prompt)}</div>
+          <div class="word-box">${escapeHtml(q.word)}</div>
+        `;
+        mainInput.placeholder = "Gõ nghĩa tiếng Việt...";
+      } else if (q.arrangeHanzi) {
+        area.innerHTML = `
+          <div class="q-prompt">${escapeHtml(q.prompt)}</div>
+          <div class="arrange-box">
+            <div class="arrange-hanzi">${escapeHtml(q.arrangeHanzi)}</div>
+            <div class="arrange-pinyin">Pinyin: ${escapeHtml(q.arrangePinyin)}</div>
+          </div>
+        `;
+        mainInput.placeholder = "Gõ câu hoàn chỉnh (chữ Hán hoặc Pinyin)...";
+      } else {
+        area.innerHTML = `<div class="q-prompt">${escapeHtml(q.prompt)}</div>`;
+        mainInput.placeholder = "Gõ tiếng Trung (chữ Hán hoặc Pinyin)...";
+      }
+
+      mainInput.value = answers[idx];
+      mainInput.focus();
+
+      document.getElementById("prev-btn").disabled = idx === 0;
+      document.getElementById("next-btn").disabled = idx === quizData.length - 1;
+
+      renderPills();
+    }
+
+    function goPrev() {
+      if (currentIdx > 0) {
+        saveCurrent();
+        renderQuestion(currentIdx - 1);
+      }
+    }
+
+    function goNext() {
+      if (currentIdx < quizData.length - 1) {
+        saveCurrent();
+        renderQuestion(currentIdx + 1);
+      }
+    }
+
+    document.getElementById("answer-input").addEventListener("input", saveCurrent);
+
+    function submitQuiz() {
+      saveCurrent();
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      const container = document.getElementById("review-container");
+      container.innerHTML = "";
+
+      quizData.forEach((q, idx) => {
+        const rawUser = answers[idx].trim();
+        const right = q.type === "vi"
+          ? checkSingleVi(rawUser, q.accepted)
+          : checkSingleCn(rawUser, q.accepted);
+
+        if (right) correctCount++;
+        else wrongCount++;
+
+        const titleText = q.word
+          ? `Mục ${q.label}: ${q.word}`
+          : q.arrangeHanzi
+            ? `Mục ${q.label}: ${q.arrangeHanzi}`
+            : `Mục ${q.label}: ${q.prompt}`;
+
+        let fixHtml = "";
+        if (!right) {
+          if (q.type === "vi") {
+            fixHtml = `
+              <div class="fix-box">
+                <div class="fix-title">Cách sửa lỗi / Đáp án đúng:</div>
+                <span class="vi-ans-line">${escapeHtml(q.viAnswer)}</span>
+              </div>
+            `;
+          } else {
+            fixHtml = `
+              <div class="fix-box">
+                <div class="fix-title">Cách sửa lỗi / Đáp án đúng:</div>
+                <span class="hanzi-line">${escapeHtml(q.hanzi)}</span>
+                <span class="pinyin-line">${escapeHtml(q.pinyin)}</span>
+              </div>
+            `;
+          }
+        }
+
+        const card = document.createElement("div");
+        card.className = right ? "review-item is-correct" : "review-item";
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;">
+            <strong>${escapeHtml(titleText)}</strong>
+            <span style="font-weight:700; white-space:nowrap; color:${right ? 'var(--mint-text)' : 'var(--rose-text)'};">
+              ${right ? '✓ Đúng (+5đ)' : '✗ Sai (0đ)'}
+            </span>
+          </div>
+          <div style="margin-top:8px; font-size:0.95rem;">
+            Bài làm của bạn: <strong>${rawUser ? escapeHtml(rawUser) : '<em>(Chưa trả lời)</em>'}</strong>
+          </div>
+          ${fixHtml}
+        `;
+        container.appendChild(card);
+      });
+
+      const totalScore = correctCount * 5;
+      const fullScore = totalSubQuestions * 5;
+
+      document.getElementById("res-student").textContent = studentName;
+      document.getElementById("res-score").textContent = `${totalScore} / ${fullScore}`;
+      document.getElementById("res-correct").textContent = `${correctCount} / ${totalSubQuestions}`;
+      document.getElementById("res-wrong").textContent = `${wrongCount} / ${totalSubQuestions}`;
+
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function retryQuiz() {
+      answers = new Array(quizData.length).fill("");
+      currentIdx = 0;
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+      renderQuestion(0);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
